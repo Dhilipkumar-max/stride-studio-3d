@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stride Studio 3D
 
-## Getting Started
+A local, zero-env sneaker storefront for the **Kix** asset pack: browse 12 sneakers, filter by lane, colour and price, view real product photography, inspect the 3D GLB model, and recolor named mesh zones in the browser.
 
-First, run the development server:
+No login, database, payment provider or third-party analytics keys are required. Cart, saved designs and demo order receipts are stored in `localStorage`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Asset pack (`./assest`)
+
+The source assets live in **`./assest`** — yes, spelled `assest`, matching the supplied pack. Keep that spelling; the sync script checks for it and errors if it finds `./assets` instead.
+
+```text
+assest/
+  categories/                 # 5 category banners (basketball, lifestyle, running, skate, training)
+  products/<slug>/
+    product.json              # catalogue metadata, variants, zones, mesh map, presets
+    model.glb                 # meshopt-compressed GLB with named tripo_part_N meshes
+    photos/*.png              # colourway product photography
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run the sync step whenever the pack changes:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run sync:assets
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+It copies the pack into `public/categories/` and `public/products/<slug>/{photos,model.glb,product.json}` and removes stale synced files. `npm run dev` and `npm run build` also run the sync automatically (`predev` / `prebuild`).
 
-## Learn More
+## Getting started
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Checks
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
